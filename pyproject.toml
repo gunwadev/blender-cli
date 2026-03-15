@@ -1,0 +1,37 @@
+[project]
+name = "blender-cli"
+version = "0.1.0"
+description = "Command-line interface for Blender - headless 3D modeling and export"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+keywords = ["blender", "3d", "cli", "cad", "3d-printing", "headless"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+]
+dependencies = [
+    "click>=8.0,<9.0",
+]
+
+[project.urls]
+Repository = "https://github.com/gunwamusic/blender-cli"
+
+[project.scripts]
+blender-cli = "blender_cli.blender_cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["blender_cli/tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+]
